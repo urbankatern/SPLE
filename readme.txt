@@ -166,3 +166,45 @@
 
 50. Kaj omogoca element "<datalist>" v kombinaciji z elementom "<input>"?
     Ponudi seznam predlogov za <input> (samodejno dopolnjevanje), uporabnik pa lahko vpise tudi poljubno vrednost. Povezava poteka prek list in id.
+
+51. Pojasni razliko med atributoma "readonly" in "disabled" pri vnosnem polju obrazca.
+    * readonly: polja ni mogoce urejati, a je fokusirano in se poslje z obrazcem.
+    * disabled: polje je neaktivno, ni fokusirano in se ne poslje z obrazcem.
+
+52. Kaj stori atribut "required" pri vnosnem polju obrazca?
+    Polje mora biti izpolnjeno, sicer brskalnik prepreci oddajo obrazca in prikaze opozorilo.
+
+53. Kako deluje atribut "pattern" pri vnosnem polju "<input>"?
+    Vrednost polja mora ustrezati podanemu regularnemu izrazu, sicer validacija ne uspe.
+        <input type="text" pattern="[0-9]{4}" title="4 stevke">
+
+54. Katere spremembe moramo narediti na obrazcu, ce zelimo omogociti varno nalaganje.
+    Obrazec mora uporabljati method="post" in enctype"multipart/form-data", polje pa type="file". Streznik mora datoteke dodatno preveriti, spletisce pa naj uporablja HTTPS.
+        <for method="post" enctype"multipart/form-data">
+            <input type="file" name="datoteka"
+        </form>
+
+55. Razlozi pomen meta oznake <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    Sirino strani nastavi na sirino naprave (width=device-width) in zacetni zoom na 100% (initial-scale=1.0). Brez oznake viewport mobilni brskalniki spletno stran prikazejo kot pomanjsano namizno razlicico.
+
+56. Zakaj v "<head>" vedno vkljucimo "<meta charset="UTF-8">"?
+    Doloca kodiranje znakov, da se pravilno prikazejo sumniki (c,s,z) in drugi posebni znaki. Postaviti ga je treba cim visje v <head>.
+
+57. Napisi primer kode za vkljucitev zunanjega CSS sloga in ikone spletisca "favicon" v glavi.
+        <head>
+            <link rel="stylesheet" href="style.css">
+            <link rel="icon" href="favicon.ico" type="image/x-icon">
+        </head>
+
+58. Kaksna je razlika med atributoma "async" in "defer" pri vkljucevanju zunanje JavaScript skripte?
+    * async: skripta se nalozi vzporedno in se izvede takoj, ko je prenesena (vrstni red ni zagotovljen, lahko prekine razclenjevanje).
+    * defer: skripta se nalozi vzporedno, izvede pa sele po razclenitvi dokumenta in to po vrstnem redu v kodi.
+
+59. Cemu sluzi element "<noscript>"?
+    Vsebina se prikaze samo, ce je JavaScript izklopljen ali ni podprt (npr. opozorilo uporabniku).
+
+60. Kako s semanticnimi znackami pravilno povezemo sliko z njenim opisnim podnapisom? Napisi kodo.
+        <figure>
+            <img src="slika.jpg" alt="Opis slike">
+            <figcaption>Slika 1: Sola Vegova</figcaption>
+        </figure>
