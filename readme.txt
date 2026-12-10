@@ -1,3 +1,5 @@
+--- HTML ---
+
 1. Kaj pomeni kratica HTML?
     HyperText Markup Language
 
@@ -179,8 +181,8 @@
         <input type="text" pattern="[0-9]{4}" title="4 stevke">
 
 54. Katere spremembe moramo narediti na obrazcu, ce zelimo omogociti varno nalaganje.
-    Obrazec mora uporabljati method="post" in enctype"multipart/form-data", polje pa type="file". Streznik mora datoteke dodatno preveriti, spletisce pa naj uporablja HTTPS.
-        <for method="post" enctype"multipart/form-data">
+    Obrazec mora uporabljati method="post" in enctype="multipart/form-data", polje pa type="file". Streznik mora datoteke dodatno preveriti, spletisce pa naj uporablja HTTPS.
+        <for method="post" enctype="multipart/form-data">
             <input type="file" name="datoteka"
         </form>
 
@@ -208,3 +210,186 @@
             <img src="slika.jpg" alt="Opis slike">
             <figcaption>Slika 1: Sola Vegova</figcaption>
         </figure>
+
+61. Cemu sluzi element "<time>" in zakaj vsebuje atribut "datetime"?
+    Oznacuje datum ali cas. Atribut datetime vsebuje strojno berljiv zapis (ISO format), medtem ko je vsebina lahko cloveku prijazna oblika
+        <time datetime="2026-11-04">4. november 2026</time>
+
+62. Kateri podatki sodijo v element "<address>" in kaj vanj ne sodi?
+    Vsebuje kontaktne podatke avtorja ali lastnika dokumenta/clanka (e-posta, telefon, naslov, povezave). Ne sodi vanj poljuben naslov ali drugo nepovezano besedilo, ki ni kontaktni podatek za avtorja/lastnika
+
+63. Kako deluje par elementov "<details>" in "<summary>" brez uporabe programske kode JavaScript?
+    <summary> je vidni naslov, <details> pa skrije preostalo vsebino, ki se ob kliku razpre/zapre. Brskalnik to izvede sam, brez JavaScripta.
+        <details>
+            <summary>Vec</summary>
+            <p>Skrita vsebina.</p>
+        </details>
+
+64. Katero kombinacijo elementov uporabimo za prikaz vecvrsticne programske kode z ohranitvijo vseh zamikov in presledkov?
+    Kombinacije <pre> in <code>
+        <pre><code>
+            function a() {
+                return 1;
+            }
+        </code></pre>
+
+65. Kaksna je razlika v namenu med elementoma "<meter>" in "<progress>"?
+    * <meter>: prikaz vrednosti na znani lestvici (poraba diska, ocena, raven baterije)
+    * <progress>: napredek opravila (nalaganje, izpolnjenost obrazca)
+
+66. Napisi kodo za vdelavo videa "predavanje.mp4" s kontrolniki za predvajanje in rezervnim sporocilom
+        <video controls>
+            <source src="predavanje.mp4" type="video/mp4">
+            Vas brskalnik ne podpira videa.
+        </video>
+
+67. Katera kombinacija atributov je nujna pro znacki "<video>", da vecina sodobnih brskalnikov dovoli samodejno predvajanje "autoplay"?
+    autoplay skupaj z muted (pogosto tudi playsinline). Brskalniki dovolijo samodejno predvajanje le utisanih videov.
+        <video autoplay muted playsintime src="predavanje.mp4"></video>
+
+68. Kaj je element"<iframe>" in kateri varnostni atribut se priporoca za omejitev pravic vdelane vsebine?
+    Vdela drugo spletno stran ali vsebino (zemljevid, video) v trenutno stran. Za omejitev pravic vdelane vsebine se priporoca atribut sandbox.
+        <iframe src="https://example.com" sandbox></iframe>
+
+69. Zapisi ustrezne HTML entitete za znake "<", ">", "&" in osnovni ".
+    * "<": &lt;
+    * ">": &gt;
+    * "&": &amp;
+    * ": &quot;
+
+70. Katero brezplacno spletno orodje konzorcija W3C uporabljamo za preverjanje sintakticne in semanticne veljavnosti HTML kode?
+    W3C Markup Validation Service (validator.w3.org), znan tudi kot Nu Html Checker.
+
+
+
+--- CSS ---
+
+1. Kaj pomeni kratica CSS in kaksna je njegova osnovna vloga pri izdelavi spletnih strani?
+    CSS (Cascading Style Sheets) je jezik za oblikovanje videza spletnih strani (barve, pisave, razporeditev, razmaki). Loci vsebino (HTML) od oblikovanja (CSS).
+
+2. Kateri trije osnovni nacini integracije kode CSS v spletno stran obstajajo?
+    * vrsticni (inline): atribut style
+    * notranji (internal): element <style> v dokumentu
+    * zunanji (external): locena .css datoteka, vkljucena v <link>.
+    
+3. S katerim globalnim HTML atributom dolocino vrsticni (inline) stil neposredno na posameznem elementu?
+    Globalni atribut style.
+
+4. Kateri HTML element uporabimo za zapis notranjih (internal) CSS stilov in kje v strukturi?
+    Element <style>, ki ga postavimo v glavo dokumenta (<head>).
+
+5. Kateri locilni znak v deklaraciji CSS locuje lastnost (property) od njene vrednosti (value)?
+    Dvopicje ":"
+
+6. Kateri znak mora biti obvezno zapisan na koncu vsake posamezne deklaracije v CSS bloku?
+    Podpicje ";"
+
+7. Kateru oklepaji zaobjemajo deklaracijski blok v jeziku CSS?
+    Zaviti oklepaji "{}"
+
+8. Napisi veljavno HTML kodo za odstavek <p>, ki ima z vvrsticnim (inline) stilom nastavljeno rdeco barvo besedila.
+        <p style="color: red;">Rdece besedilo</p>
+
+9. Katera CSS lastnost doloca barvo besedila in katera doloca barvo ozadja elementa?
+    "color" je barva besedila, "background-color" je barva ozadja.
+
+10. Katera CSS lastnost doloca velikost pisave besedila?
+    "font-size"
+
+11. Ce ima isti element doloceno razlicno barvo v vvrsticnem stilu (style="...") in v notranjem stilu (<style>), kateri stil bo brskalnik privzeto uposteval?
+    Uposteva se vvrsticni (inline) stil, saj ima visjo specificnost kot pravila v "<style>"
+
+12. Kako zapisemo komentar znotraj elementa <style> v CSS kodi?
+        /* To je komentar */
+
+13. Kaj je vloga "selektorja" v pravilu CSS?
+    Doloca, na katere HTML elemente se pravilo nanasa (npr. "p", ".razred", "#id").
+
+14. Kateri HTML element v glavi dokumenta uporabimo za uvoz zunanje CSS datoteke?
+        <link rel="stylesheet" href="style.css">
+
+15. Ali je jezik CSS obcutljiv na velike in male crke pri poimenovanju standardnih lastnosti (npr. COLOR proti color)?
+    Imena standardnih lastnosti niso obcutljiva (COLOR deluje kot color), vendar je dobra praksa pisati z malimi crkami. Obcutljiva so npr. imena razredov in ID-jev v selektorjih.
+
+16. Na konkretnem zgledu pojasni sestavne dele CSS pravila: "h2 { color: #1B365D; font-size: 1.5rem; }"
+    * "h2": selektor (izbere vse naslove druge stopnje)
+    * "{ ... }": deklaracijski blok
+    * "color: #1B365D;": deklaracija, kjer je "color" lastnost, #1B365D pa vrednost (modra barva)
+    * "font-size: 1.5rem;": druga deklaracija (1.5rem = 1.5x originalna velikost)
+
+17. Navedi in strokovno utemelji dve glavni slabosti vvrsticnega (inline) CSS oblikovanja pri vecjih projektih.
+    * Vzdrzevanje: stil je razprsen po elementih in ga ni mogoce ponovno uporabiti. Za spremembo videza je treba urejati vsak element posebej, kar vodi v podvajanje kode.
+    * Specificnost in preglednost: inline stil prepise vsa druga pravila, zato ga je tezko preglasiti. Poleg tega mesa vsebino in prestavitev ter poveza HTML datoteko.
+
+18. Kdaj je uporaba vvrsticnega (inline) stila kljub opozorilom tehnicno smiselna in nujna? Navedi dva primera.
+    * HTML e-posta: stevilni e-postni odjemalci ne podpirajo zunanjih ali <style> stilov zanesljivo.
+    * Dinamicne vrednosti iz JavaScripta ali streznika (npr. sirina napredne vrstice, style="width: 70%") ali hitro enkratno testiranje.
+
+19. Zakaj element "<style>" praviloma umescamo v glavo <head> in ne na dno v telo <body>?
+    Brskalnik stile prebere pred izrisom telesa, zato se stran takoj prikaze pravilno oblikovana. Ce bi bil stil na dnu, bi se lahko najprej prikazala neoblikovana vsebina (FOUC, flash of unstyled content).
+
+20. Kaj je koncept "kriticnega CSS-a" (Critical CSS) in kako pri tem uporabimo notranji stil za optimizacijo hitrosti nalaganja strani?
+    Minimalni nabor stilov, potreben za prikaz vsebine v zacetnem vidnem obmocju (above the fold). Vstavimo ga v notranji <style> v <head>, da brskalnik ne caka na prenos zunanje datoteke. Preostali CSS se nalozi asinhrtono, kar izboljsa zazano hitrost (FCP, LCP).
+
+21. Primerjaj notranji (<style>) in zunanji (<link>) CSS z vidika predpomnjenja v brskalniku (Browser Caching).
+    * Zunanji ("<link>"): brskalnik datoteko predpomni in jo pri naslednjih straneh ne prenasa znova, kar je ucinkovito pri vec straneh.
+    * Notranji ("<style>"): je del HTML dokumenta, zato prenasa vsakic znova in se ne deli med stranmi. Je pa hiter pri prvem obisku (brez dodatne zahteve).
+
+22. Razlozi pomen besede "kaskadnost" v CSS na primeru dedovanja in prioritete dolocil.
+    Vec pravil se lahko nanasa na isti element, zato brskalnik doloci zmagovalca po izvoru, specificnosti in vrstnem redu. Poleg tega se nekatere lastnosti (npr. "color", "font-family") dedujejo od starsa na otroke.
+        body { color: navy; } /* dedujejo vsi otroci */
+        p.pomembno { color: red; } /* bolj specificno pravilo prepise dedovano */
+
+23. Napisi HTML kodo z elementom style, ki doloca:
+a) sivo barvo ozadja (#F0F0F0) za celotno stran ("<body>"),
+b) Vegovo modro barvo (#1B365D) in sredinsko poravnavo za vse naslove "<h1>".
+        <head>
+            <style>
+                body {
+                    background-color: #F0F0F0;
+                }
+                h1 {
+                    color: #1B365D;
+                    text-align: center;
+                }
+            </style>
+        <head>
+
+24. Kako brskalnik razresi konflikt, ce sta znotraj istega elementa <style> zapisani dve enakovredni pravili za isti element, npr.:
+p { color: blue; }
+p { color: green; }?
+    Ob enaki specificnosti zmaga zadnje zapisano pravilo, besedilo bo torej zeleno.
+
+25. Analiziraj kodo in pojasni, katere barve bo besedilo ter zakaj:
+<head><style>p { color: blue; }</style></head>
+<body><p style="color: orange;">Izpit SPLE</p></body>
+    Besedilo bo oranzno, ker ima vrsticni stil visjo prioriteto kot selektor "p" v "<style>".
+
+26. Zakaj uporaba vvrsticnih stilov (style="...") povrzroca tezave pri uveljavljanju stroge varnostne politike vsebine (Content Security Policy - CSP)?
+    Stroga politika CSP obicajno z direktivo "style-src" prepove 'unsafe-inline', da prepreci vrivanje zlonamernega CSS (XSS). Ker so atributi "style="..."" vrsticni, jih CSP blokira, razen ce dovolimo "unsafe-inline" (kar zmanjsa varnost) ali uporabimo nonce/hash. Zato je varneje stile hraniti v zunanjih datotekah.
+
+27. Pojasni razliko med uporabo absolutne enote slikovnih pik (px) in relativne enote korenskega elementa (rem) pri nastavljanju lastnosti font-size. Zakaj je rem boljsi za dostopnost?
+    * "px" je absolutna enota in se ne prilagaja uporabnikovim nastavitvam.
+    * "rem" je relativen na velikost pisave korenskega elementa ("<html>", privzeto obicajno 16px).
+    "rem" je boljsi za dostopnost, ker spostuje uporabnikovo nastavitev velikosti pisave v brskalniku (slabovidni lahko povecajo besedilo), medtem ko "px" to pogosto ignorira.
+
+28. Zakaj oblikovanje elementov z zastarelimi atributi HTML (npr. <table bgcolor="red" border="1">) v sodobnem spletnem razvoju ni vec dovoljeno?
+    So zastareli (deprecated) in v HTML5 niso vec veljavni, saj mesajo strukturo in predstavitev. Oblikovanje naj opravlja CSS, ki je bolj prilagodljiv, ponovno uporaben in vzdrzljiv.
+
+29. Kako v notranjem slogu zapisemo pravilo, ki hkrati velja za vec razlicnih elementov (npr. za h1, h2 in h3), ne da bi podvajali kodo? Napisi kodo.
+    h1, h2, h3 {
+        color: red;
+    }
+
+30. Napisi primer HTML kode, kjer v glavi znotraj elementa <style> definiras notranji slog za razred .oznaceno (rumeno ozadje), nato pa ta razred uporabi na dveh razlicnih elementih v telesu dokumenta.
+        <head>
+            <style>
+                .oznaceno {
+                    background-color: yellow;
+                }
+            </style>
+        <head>
+        <body>
+            <h1 class="oznaceno">Naslov</h1>
+            <h2 class="oznaceno">Podnaslov</h2>
+        </body
